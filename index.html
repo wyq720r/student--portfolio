@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왕위에치 | 포트폴리오</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --cream: #fff8e8;
+            --deep-green: #2c5c42;
+            --accent-1: #ff8a65;
+            --accent-2: #42a5f5;
+            --accent-3: #ba68c8;
+            --accent-4: #ffca28;
+            --text-dark: #2d2d2d;
+        }
+        @keyframes floatScene {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes cardHover {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+        @keyframes gradientFlow {
+            0% { background-position:0% 50%; }
+            50% { background-position:100% 50%; }
+            100% { background-position:0% 50%; }
+        }
+        @keyframes skillBarFill {
+            from { width:0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(-45deg, #fff8e8,#e8f4f0,#fff0e6,#f3e5f5);
+            background-size: 400% 400%;
+            animation: gradientFlow 14s ease infinite;
+            line-height:1.65;
+        }
+        header {
+            background-color: var(--deep-green);
+            color:white;
+            padding:1rem 5%;
+            position:sticky;
+            top:0;
+            z-index:99;
+        }
+        .nav-wrap {
+            max-width:1200px;
+            margin:0 auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .nav-logo { font-size:1.25rem; font-weight:bold; }
+        nav ul { display:flex; gap:1.4rem; list-style:none; flex-wrap:wrap; }
+        nav a { color:white; text-decoration:none; opacity:0.92; }
+        nav a:hover { opacity:1; text-decoration:underline; }
+        .btn-pause-anim {
+            background:#ffffff33;
+            border:1px solid #fff;
+            color:white;
+            padding:0.35rem 0.7rem;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        .container {
+            max-width:1200px;
+            margin:0 auto;
+            padding:2.5rem 5%;
+        }
+        section {
+            margin-bottom:4rem;
+            animation:fadeInUp 0.7s ease both;
+        }
+        section h2 {
+            font-size:1.8rem;
+            color:var(--deep-green);
+            margin-bottom:1.4rem;
+            border-left:6px solid var(--accent-1);
+            padding-left:0.8rem;
+        }
+        .intro-row {
+            display:grid;
+            grid-template-columns: 1fr 420px;
+            gap:2.2rem;
+            align-items:flex-start;
+        }
+        @media(max-width:768px){
+            .intro-row { grid-template-columns:1fr; }
+        }
+        .scene-motion {
+            animation: floatScene 7s ease-in-out infinite;
+            transform-origin:center center;
+        }
+        .scene-caption {
+            font-size:0.88rem;
+            color:#555;
+            margin-top:0.6rem;
+        }
+        .intro-text h1 {
+            font-size:2.4rem;
+            margin-bottom:0.6rem;
+        }
+        .tag-list {
+            display:flex;
+            flex-wrap:wrap;
+            gap:0.55rem;
+            margin:1rem 0;
+        }
+        .tag {
+            padding:0.3rem 0.7rem;
+            border-radius:999px;
+            font-size:0.88rem;
+            color:white;
+        }
+        .tag.t1 { background:var(--accent-1); }
+        .tag.t2 { background:var(--accent-2); }
+        .tag.t3 { background:var(--accent-3); }
+        .tag.t4 { background:var(--accent-4); color:#222; }
+
+        .card-grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px,1fr));
+            gap:1.4rem;
+        }
+        .card {
+            background:#ffffffdd;
+            border-radius:14px;
+            padding:1.4rem;
+            box-shadow:0 4px 12px #00000018;
+            transition:transform 0.28s ease;
+        }
+        .card:hover { animation:cardHover 0.28s forwards; }
+        .card h3 { margin-bottom:0.6rem; color:var(--deep-green); }
+
+        .skill-item { margin-bottom:1rem; }
+        .skill-name { display:flex; justify-content:space-between; margin-bottom:0.3rem; }
+        .skill-bar-bg { height:10px; background:#e2e2e2; border-radius:99px; overflow:hidden; }
+        .skill-bar-fill {
+            height:100%;
+            border-radius:99px;
+            background:linear-gradient(90deg,var(--accent-2),var(--accent-3));
+            animation:skillBarFill 1.2s ease forwards;
+        }
+
+        .modal-overlay {
+            position:fixed;
+            inset:0;
+            background:#00000066;
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:200;
+            padding:4%;
+        }
+        .modal {
+            background:white;
+            border-radius:14px;
+            max-width:640px;
+            width:100%;
+            max-height:85vh;
+            overflow:auto;
+            padding:1.8rem;
+        }
+        .modal-close {
+            border:none;
+            background:var(--deep-green);
+            color:white;
+            padding:0.5rem 1rem;
+            border-radius:6px;
+            margin-top:1rem;
+            cursor:pointer;
+        }
+        .btn-detail {
+            background:var(--deep-green);
+            color:white;
+            border:none;
+            padding:0.5rem 0.9rem;
+            border-radius:7px;
+            margin-top:0.7rem;
+            cursor:pointer;
+        }
+        footer {
+            text-align:center;
+            padding:2.4rem 5%;
+            color:#444;
+            font-size:0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="nav-logo">왕위에치 포트폴리오</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">소개</a></li>
+                    <li><a href="#travel">여행</a></li>
+                    <li><a href="#project">프로젝트</a></li>
+                    <li><a href="#skill">역량</a></li>
+                    <li><a href="#activity">활동</a></li>
+                    <li><a href="#contact">연락</a></li>
+                </ul>
+                <button class="btn-pause-anim" id="pauseAnimBtn">애니메이션 정지</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <section id="about">
+            <div class="intro-row">
+                <div class="intro-text">
+                    <h1>왕위에치</h1>
+                    <p>중국 산둥성 출신 학생입니다. 새로운 곳을 다니는<strong>여행</strong>을 매우 좋아합니다. 여러 문화를 경험하고 세상을 넓게 보는 것을 즐깁니다.</p>
+                    <div class="tag-list">
+                        <span class="tag t1">산둥 출신</span>
+                        <span class="tag t2">여행 취미</span>
+                        <span class="tag t3">데이터 관심</span>
+                        <span class="tag t4">호기심 많음</span>
+                    </div>
+                    <p>새로운 기술을 배우고, 다양한 경험을 기록하는 것이 저의 목표입니다. 여행에서 보고 느낀 점을 아이디어로 연결하는 것을 좋아합니다.</p>
+                </div>
+                <div>
+                    <div class="scene-motion" id="sceneMotion">
+<svg viewBox="0 0 420 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <!-- 책장 -->
+  <rect x="12" y="22" width="92" height="210" fill="#efe9dd" rx="4"/>
+  <rect x="20" y="30" width="76" height="5" fill="#ddcfbc"/>
+  <rect x="20" y="82" width="76" height="5" fill="#ddcfbc"/>
+  <rect x="20" y="140" width="76" height="5" fill="#ddcfbc"/>
+  <rect x="26" y="38" width="14" height="38" fill="#739e66"/>
+  <rect x="44" y="42" width="14" height="34" fill="#d48a69"/>
+  <rect x="62" y="36" width="14" height="40" fill="#6288bb"/>
+  <!-- 나무 책상 -->
+  <rect x="105" y="165" width="290" height="14" fill="#d8b38e" rx="3" filter="url(#softShadow)"/>
+  <rect x="122" y="179" width="12" height="86" fill="#c29b74"/>
+  <rect x="362" y="179" width="12" height="86" fill="#c29b74"/>
+  <!-- 듀얼 모니터 -->
+  <rect x="132" y="68" width="114" height="84" fill="#2b2b2b" rx="6"/>
+  <rect x="138" y="74" width="102" height="72" fill="#e8f3ec"/>
+  <path d="M146 126 L170 102 L200 118 L230 88" stroke="#479c64" stroke-width="3" fill="none"/>
+  <rect x="260" y="74" width="114" height="78" fill="#2b2b2b" rx="6"/>
+  <rect x="266" y="80" width="102" height="66" fill="#edf4f8"/>
+  <rect x="280 94" width="34" height="44" fill="#6397c2"/>
+  <rect x="322 110" width="44" height="28" fill="#81b8dd"/>
+  <!-- 캐릭터 -->
+  <ellipse cx="220" cy="212" rx="46" ry="54" fill="#77b877"/>
+  <circle cx="220" cy="148" r="38" fill="#ffdfcc"/>
+  <path d="M184 132 Q220 102 256 132" fill="#60382c"/>
+  <circle cx="204" cy="146" r="3.4" fill="#222"/>
+  <circle cx="236" cy="146" r="3.4" fill="#222"/>
+  <path d="M208 162 Q220 170 232 162" stroke="#b86b60" stroke-width="2.2" fill="none"/>
+  <!-- 의자 -->
+  <rect x="172" y="232" width="96" height="14" fill="#86998b" rx="8"/>
+  <rect x="214" y="246" width="12" height="48" fill="#728677"/>
+  <circle cx="190" cy="300" r="7" fill="#607465"/>
+  <circle cx="250" cy="300" r="7" fill="#607465"/>
+  <!-- 머그컵 -->
+  <ellipse cx="144" cy="194" rx="14" ry="10" fill="#ffffff"/>
+  <rect x="130" y="180" width="28" height="16" fill="#ffffff" rx="3"/>
+  <!-- 화분 식물 -->
+  <rect x="340" y="148" width="34" height="42" fill="#d49872" rx="4"/>
+  <path d="M357 148 Q374 114 390 132 M357 148 Q342 118 328 136 M357 148 Q370 104 344 118" stroke="#67a85c" stroke-width="5" fill="none"/>
+</svg>
+                    <p class="scene-caption">a little data studio｜데이터 작업실 일러스트, 학습 환경을 상징합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="travel">
+            <h2>✈️ 여행 취미</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>바다 여행</h3>
+                    <p>푸른 바다를 보며 휴식하는 것을 좋아합니다. 바닷가에서 사진을 찍고 일상을 잠시 잊습니다.</p>
+                </div>
+                <div class="card">
+                    <h3>산 여행</h3>
+                    <p>등산하며 높은 곳에서 보는 풍경은 큰 감동을 줍니다. 자연의 소리를 듣는 시간이 소중합니다.</p>
+                </div>
+                <div class="card">
+                    <h3>도시 골목 탐방</h3>
+                    <p>낯선 도시의 골목길을 걷는 것을 즐깁니다. 현지 음식과 문화를 직접 체험합니다.</p>
+                </div>
+                <div class="card">
+                    <h3>여행 기록</h3>
+                    <p>다녀온 곳을 메모와 사진으로 정리합니다. 추억을 남기고 새로운 아이디어를 얻습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="project">
+            <h2>📁 프로젝트</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>캠퍼스 전력 수요 예측</h3>
+                    <p>캠퍼스 전력 사용 데이터를 분석하고 사용량을 예측하는 실습 프로젝트입니다.</p>
+                    <button class="btn-detail" data-modal="modal1">상세 보기</button>
+                </div>
+                <div class="card">
+                    <h3>여행 기록 데이터 정리</h3>
+                    <p>여행 데이터를 정리·시각화하는 개인 프로젝트입니다. 방문지·기간·느낀점을 정리했습니다.</p>
+                    <button class="btn-detail" data-modal="modal2">상세 보기</button>
+                </div>
+                <div class="card">
+                    <h3>설문 결과 분석 실습</h3>
+                    <p>설문 응답 데이터를 가공하고 인사이트를 도출하는 연습 프로젝트입니다.</p>
+                    <button class="btn-detail" data-modal="modal3">상세 보기</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="skill">
+            <h2>🛠 역량</h2>
+            <div class="card">
+                <div class="skill-item">
+                    <div class="skill-name"><span>Python / 데이터 분석</span><span>65%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:65%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>SQL 기초</span><span>55%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:55%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>HTML / CSS 기초</span><span>60%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>한국어·중국어</span><span>75%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="activity">
+            <h2>📌 활동 기록</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>데이터 스터디 그룹</h3>
+                    <p>같이 공부하는 스터디에 참여해서 데이터 분석 기초를 함께 학습했습니다.</p>
+                </div>
+                <div class="card">
+                    <h3>데이터 챌린지 참가</h3>
+                    <p>데이터 대회에 참여하여 문제 정의와 분석 경험을 쌓았습니다.</p>
+                </div>
+                <div class="card">
+                    <h3>여행 소모임 활동</h3>
+                    <p>여행 이야기를 공유하고, 서로의 경험을 듣는 소모임 활동을 했습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>📬 연락</h2>
+            <div class="card">
+                <p>이메일：<strong>weichi@example.com</strong></p>
+                <p>※ 모든 내용은 실습용 포트폴리오이며 일부 가상의 내용이 포함됩니다.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 모달 팝업 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal1">
+            <h3>캠퍼스 전력 수요 예측 - 상세</h3>
+            <p><strong>문제:</strong> 캠퍼스 전력 사용 패턴을 파악하고 예측합니다.</p>
+            <p><strong>내 역할:</strong> 데이터 정제, 기초 시각화 작업</p>
+            <p><strong>사용 도구:</strong> Python, pandas</p>
+            <p><strong>결과:</strong> 시간대별 사용량의 차이를 확인했습니다.</p>
+            <button class="modal-close">닫기</button>
+        </div>
+        <div class="modal" id="modal2">
+            <h3>여행 기록 데이터 정리 - 상세</h3>
+            <p><strong>문제:</strong> 개인 여행 기록을 체계적으로 정리하고 보기 쉽게 만듭니다.</p>
+            <p><strong>내 역할:</strong> 데이터 입력, 분류, 간단한 시각화</p>
+            <p><strong>사용 도구:</strong> 엑셀, HTML</p>
+            <p><strong>결과:</strong> 방문지별 특징을 한눈에 볼 수 있게 정리했습니다.</p>
+            <button class="modal-close">닫기</button>
+        </div>
+        <div class="modal" id="modal3">
+            <h3>설문 결과 분석 실습 - 상세</h3>
+            <p><strong>문제:</strong> 설문 데이터에서 의미있는 인사이트를 찾습니다.</p>
+            <p><strong>내 역할:</strong> 데이터 필터링, 통계 정리</p>
+            <p><strong>사용 도구:</strong> Python</p>
+            <p><strong>결과:</strong> 응답 그룹별 차이점을 정리했습니다.</p>
+            <button class="modal-close">닫기</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 왕위에치｜생성형 AI 포트폴리오 실습</p>
+    </footer>
+
+<script>
+const sceneMotion = document.getElementById("sceneMotion");
+const pauseAnimBtn = document.getElementById("pauseAnimBtn");
+const modalOverlay = document.getElementById("modalOverlay");
+let animPaused = false;
+let mouseX = 0, mouseY = 0;
+let scrollY = 0;
+
+// 모달 열기
+document.querySelectorAll(".btn-detail").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        const mid = btn.dataset.modal;
+        document.querySelectorAll(".modal").forEach(m=>m.style.display="none");
+        document.getElementById(mid).style.display="block";
+        modalOverlay.style.display="flex";
+    })
+})
+// 모달 닫기
+document.querySelectorAll(".modal-close").forEach(b=>{
+    b.addEventListener("click",()=>{ modalOverlay.style.display="none"; })
+})
+modalOverlay.addEventListener("click",e=>{
+    if(e.target===modalOverlay) modalOverlay.style.display="none";
+})
+
+// 애니메이션 정지 버튼
+pauseAnimBtn.addEventListener("click",()=>{
+    animPaused = !animPaused;
+    pauseAnimBtn.textContent = animPaused ? "애니메이션 재생":"애니메이션 정지";
+})
+
+// 탭 숨길 때 애니 정지
+document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) animPaused=true;
+})
+
+// 마우스, 스크롤 효과 (모바일은 비활성)
+const isTouchDevice = ('ontouchstart' in window);
+window.addEventListener("mousemove",(e)=>{
+    if(isTouchDevice||animPaused) return;
+    mouseX = (e.clientX / window.innerWidth -0.5)*4;
+    mouseY = (e.clientY / window.innerHeight -0.5)*4;
+})
+window.addEventListener("scroll",()=>{
+    scrollY = Math.min(window.scrollY*0.08,20);
+})
+
+function animate(timestamp){
+    if(!animPaused&&!isTouchDevice){
+        const rotateVal = Math.max(-4,Math.min(4,mouseX));
+        sceneMotion.style.transform = `translateY(${-scrollY}px) rotate(${rotateVal}deg)`;
+    }
+    requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html> 
